@@ -1,0 +1,324 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/usr/share/maven/lib/guava.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-08-10T10:28:03.776+03:00  INFO 12155 --- [  restartedMain] c.g.a.GestionAffectationApplication      : Starting GestionAffectationApplication using Java 24 with PID 12155 (/home/fa/development/gestion-affectations/backend/target/classes started by fa in /home/fa/development/gestion-affectations/backend)
+2026-08-10T10:28:03.779+03:00  INFO 12155 --- [  restartedMain] c.g.a.GestionAffectationApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-08-10T10:28:03.842+03:00  INFO 12155 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-08-10T10:28:03.842+03:00  INFO 12155 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-08-10T10:28:04.615+03:00  INFO 12155 --- [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-08-10T10:28:04.671+03:00  INFO 12155 --- [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 3 JPA repository interfaces.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/home/fa/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.30/tomcat-embed-core-10.1.30.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-08-10T10:28:05.265+03:00  INFO 12155 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-08-10T10:28:05.282+03:00  INFO 12155 --- [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-10T10:28:05.283+03:00  INFO 12155 --- [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-08-10T10:28:05.328+03:00  INFO 12155 --- [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-08-10T10:28:05.328+03:00  INFO 12155 --- [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1486 ms
+2026-08-10T10:28:05.488+03:00  INFO 12155 --- [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-08-10T10:28:05.530+03:00  INFO 12155 --- [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-08-10T10:28:05.555+03:00  INFO 12155 --- [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-08-10T10:28:05.830+03:00  INFO 12155 --- [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-08-10T10:28:05.867+03:00  INFO 12155 --- [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-08-10T10:28:06.029+03:00  INFO 12155 --- [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@252f9c41
+2026-08-10T10:28:06.030+03:00  INFO 12155 --- [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-08-10T10:28:06.064+03:00  WARN 12155 --- [  restartedMain] o.h.e.j.e.i.JdbcEnvironmentInitiator     : HHH000339: Could not obtain connection metadata: java.sql.SQLSyntaxErrorException: Unknown column 'RESERVED' in 'WHERE'
+2026-08-10T10:28:06.078+03:00  WARN 12155 --- [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-08-10T10:28:06.973+03:00  INFO 12155 --- [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-08-10T10:28:07.074+03:00  INFO 12155 --- [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-08-10T10:28:07.499+03:00  WARN 12155 --- [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-08-10T10:28:07.879+03:00  INFO 12155 --- [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-08-10T10:28:07.908+03:00  INFO 12155 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-08-10T10:28:07.919+03:00  INFO 12155 --- [  restartedMain] c.g.a.GestionAffectationApplication      : Started GestionAffectationApplication in 4.564 seconds (process running for 4.997)
+2026-08-10T10:28:09.370+03:00  INFO 12155 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-10T10:28:09.370+03:00  INFO 12155 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-10T10:28:09.371+03:00  INFO 12155 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        a1_0.codeemp,
+        a1_0.codelieu,
+        a1_0.date_affectation 
+    from
+        affecter a1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        a1_0.codeemp,
+        a1_0.codelieu,
+        a1_0.date_affectation 
+    from
+        affecter a1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        a1_0.codeemp,
+        a1_0.codelieu,
+        a1_0.date_affectation 
+    from
+        affecter a1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0 
+    where
+        l1_0.codelieu=?
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+Hibernate: 
+    select
+        l1_0.codelieu,
+        l1_0.designation,
+        l1_0.province 
+    from
+        lieu l1_0
+2026-08-10T10:56:00.500+03:00  WARN 12155 --- [io-8080-exec-10] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public com.gestion.affectation.entity.Lieu com.gestion.affectation.controller.LieuController.create(com.gestion.affectation.entity.Lieu) with 2 errors: [Field error in object 'lieu' on field 'designation': rejected value []; codes [NotBlank.lieu.designation,NotBlank.designation,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [lieu.designation,designation]; arguments []; default message [designation]]; default message [La designation est obligatoire]] [Field error in object 'lieu' on field 'codelieu': rejected value []; codes [NotBlank.lieu.codelieu,NotBlank.codelieu,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [lieu.codelieu,codelieu]; arguments []; default message [codelieu]]; default message [Le code lieu est obligatoire]] ]
+2026-08-10T11:22:39.668+03:00  WARN 12155 --- [nio-8080-exec-1] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public com.gestion.affectation.entity.Lieu com.gestion.affectation.controller.LieuController.create(com.gestion.affectation.entity.Lieu) with 2 errors: [Field error in object 'lieu' on field 'designation': rejected value []; codes [NotBlank.lieu.designation,NotBlank.designation,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [lieu.designation,designation]; arguments []; default message [designation]]; default message [La designation est obligatoire]] [Field error in object 'lieu' on field 'codelieu': rejected value []; codes [NotBlank.lieu.codelieu,NotBlank.codelieu,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [lieu.codelieu,codelieu]; arguments []; default message [codelieu]]; default message [Le code lieu est obligatoire]] ]
+2026-08-10T12:35:48.575+03:00  INFO 12155 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-08-10T12:35:48.584+03:00  INFO 12155 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-08-10T12:35:48.588+03:00  INFO 12155 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
