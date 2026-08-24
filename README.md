@@ -115,9 +115,3 @@ java -cp out com.gestion.client.MainApp
 **Avec un IDE (IntelliJ / Eclipse / NetBeans)** : ouvrir le dossier `client-desktop` comme projet Java, définir `com.gestion.client.MainApp` comme classe principale, puis exécuter.
 
 > Le backend doit être démarré **avant** le client (l'URL par défaut est `http://localhost:8080/api`, modifiable dans `ApiClient` si besoin).
-
-## V. Adaptations possibles selon votre énoncé exact
-
-- **Codes en entier auto-généré** : remplacer `String codeemp`/`codelieu` par `Long` avec `@GeneratedValue(strategy = GenerationType.IDENTITY)` dans `Employe`/`Lieu`, et adapter `AffecterId` en conséquence.
-- **Client en JavaFX** au lieu de Swing : la couche `api/` (HttpClient + JsonUtil) est réutilisable telle quelle, seule la couche `ui/` change.
-- **Authentification** : non demandée dans l'énoncé, donc non implémentée ; à ajouter avec Spring Security si nécessaire.
