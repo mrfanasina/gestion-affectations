@@ -1,0 +1,209 @@
+package com.gestion.clientfx.ui;
+
+import com.gestion.clientfx.api.ApiClient;
+import com.gestion.clientfx.model.Lieu;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
+public class LieuView extends BorderPane {
+
+    private final ApiClient api;
+    private final ObservableList<Lieu> data = FXCollections.observableArrayList();
+    private final TableView<Lieu> table = new TableView<>(data);
+
+    private final TextField txtCode = new TextField();
+    private final TextField txtDesignation = new TextField();
+    private final TextField txtProvince = new TextField();
+
+    private Button btnAjouter;
+    private Button btnModifier;
+    private Button btnSupprimer;
+    private Button btnEffacer;
+
+    public LieuView(ApiClient api) {
+        this.api = api;
+        setPadding(new Insets(0));
+
+        VBox header = ViewHelper.header("Lieux", "Gérez les sites et agences de l'entreprise.");
+
+        VBox card = new VBox(16);
+        card.getStyleClass().add("card");
+        card.getChildren().addAll(buildForm(), buildTable());
+
+        VBox content = new VBox(18, header, card);
+        setCenter(content);
+
+        refresh();
+    }
+
+    private GridPane buildForm() {
+        GridPane grid = new GridPane();
+        grid.setHgap(12);
+        grid.setVgap(8);
+
+        grid.add(ViewHelper.fieldBlock("Code", txtCode), 0, 0);
+        grid.add(ViewHelper.fieldBlock("Désignation", txtDesignation), 1, 0);
+        grid.add(ViewHelper.fieldBlock("Province", txtProvince), 0, 1);
+
+        btnAjouter = ViewHelper.primaryButton("Ajouter", Icons.add());
+        btnModifier = ViewHelper.secondaryButton("Modifier", Icons.edit());
+        btnSupprimer = ViewHelper.dangerButton("Supprimer", Icons.delete());
+        btnEffacer = ViewHelper.secondaryButton("Effacer", Icons.clear());
+
+        btnModifier.setDisable(true);
+        btnSupprimer.setDisable(true);
+
+        btnAjouter.setOnAction(e -> ajouter());
+        btnModifier.setOnAction(e -> modifier());
+        btnSupprimer.setOnAction(e -> supprimer());
+        btnEffacer.setOnAction(e -> viderFormulaire());
+
+        // Ordre ergonomique : [Effacer] ---- spacer ---- [Modifier] [Supprimer] [Ajouter]
+        HBox leftActions = ViewHelper.buttonGroup(btnEffacer);
+        HBox rightActions = ViewHelper.buttonGroup(btnModifier, btnSupprimer, btnAjouter);
+        HBox buttons = ViewHelper.buttonBar(leftActions, rightActions);
+        GridPane.setColumnSpan(buttons, 2);
+        grid.add(buttons, 0, 2);
+
+        for (TextField tf : List.of(txtCode, txtDesignation, txtProvince)) {
+            tf.setPrefWidth(260);
+        }
+        return grid;
+    }
+
+    private TableView<Lieu> buildTable() {
+        TableColumn<Lieu, String> colCode = new TableColumn<>("Code");
+        colCode.setCellValueFactory(c -> c.getValue().codelieuProperty());
+        TableColumn<Lieu, String> colDesignation = new TableColumn<>("Désignation");
+        colDesignation.setCellValueFactory(c -> c.getValue().designationProperty());
+        TableColumn<Lieu, String> colProvince = new TableColumn<>("Province");
+        colProvince.setCellValueFactory(c -> c.getValue().provinceProperty());
+
+        table.getColumns().setAll(colCode, colDesignation, colProvince);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setPrefHeight(340);
+
+        table.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
+            boolean hasSelection = sel != null;
+            btnModifier.setDisable(!hasSelection);
+            btnSupprimer.setDisable(!hasSelection);
+            btnAjouter.setDisable(hasSelection);
+            if (hasSelection) {
+                txtCode.setText(sel.getCodelieu());
+                txtDesignation.setText(sel.getDesignation());
+                txtProvince.setText(sel.getProvince());
+            }
+        });
+        return table;
+    }
+
+    private void ajouter() {
+        runAsync(() -> {
+            Map<String, Object> body = Map.of(
+                    "codelieu", txtCode.getText().trim(),
+                    "designation", txtDesignation.getText().trim(),
+                    "province", txtProvince.getText().trim());
+            api.post("/lieux", body);
+        }, () -> {
+            viderFormulaire();
+            refresh();
+            ViewHelper.info("Lieu ajouté avec succès.");
+        });
+    }
+
+    private void modifier() {
+        String code = txtCode.getText().trim();
+        if (code.isEmpty()) {
+            ViewHelper.info("Sélectionnez ou saisissez un code lieu.");
+            return;
+        }
+        runAsync(() -> {
+            Map<String, Object> body = Map.of(
+                    "codelieu", code,
+                    "designation", txtDesignation.getText().trim(),
+                    "province", txtProvince.getText().trim());
+            api.put("/lieux/" + ApiClient.encode(code), body);
+        }, () -> {
+            viderFormulaire();
+            refresh();
+            ViewHelper.info("Lieu modifié avec succès.");
+        });
+    }
+
+    private void supprimer() {
+        String code = txtCode.getText().trim();
+        if (code.isEmpty()) {
+            ViewHelper.info("Sélectionnez ou saisissez un code lieu.");
+            return;
+        }
+        if (!ViewHelper.confirm("Confirmer la suppression du lieu " + code + " ?")) return;
+        runAsync(() -> api.delete("/lieux/" + ApiClient.encode(code)), () -> {
+            viderFormulaire();
+            refresh();
+        });
+    }
+
+    public void refresh() {
+        runAsync(() -> api.getList("/lieux"), (List<Map<String, Object>> lieux) -> Platform.runLater(() -> {
+            data.clear();
+            for (Map<String, Object> l : lieux) {
+                data.add(new Lieu(str(l.get("codelieu")), str(l.get("designation")), str(l.get("province"))));
+            }
+        }));
+    }
+
+    private void viderFormulaire() {
+        txtCode.clear();
+        txtDesignation.clear();
+        txtProvince.clear();
+        table.getSelectionModel().clearSelection();
+        btnModifier.setDisable(true);
+        btnSupprimer.setDisable(true);
+        btnAjouter.setDisable(false);
+    }
+
+    private String str(Object o) {
+        return o == null ? "" : o.toString();
+    }
+
+    private void runAsync(ApiCall call, Runnable onSuccess) {
+        CompletableFuture.runAsync(() -> {
+            try {
+                call.run();
+                Platform.runLater(onSuccess);
+            } catch (Exception ex) {
+                Platform.runLater(() -> ViewHelper.error("Erreur : " + ex.getMessage()));
+            }
+        });
+    }
+
+    private <T> void runAsync(ApiSupplier<T> call, java.util.function.Consumer<T> onSuccess) {
+        CompletableFuture.runAsync(() -> {
+            try {
+                T result = call.get();
+                onSuccess.accept(result);
+            } catch (Exception ex) {
+                Platform.runLater(() -> ViewHelper.error("Erreur : " + ex.getMessage()));
+            }
+        });
+    }
+
+    @FunctionalInterface
+    private interface ApiCall {
+        void run() throws Exception;
+    }
+
+    @FunctionalInterface
+    private interface ApiSupplier<T> {
+        T get() throws Exception;
+    }
+}
