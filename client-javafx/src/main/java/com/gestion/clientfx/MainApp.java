@@ -17,6 +17,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
@@ -48,10 +49,13 @@ public class MainApp extends Application {
         LieuView lieuView = new LieuView(api);
         AffectationView affectationView = new AffectationView(api);
 
-        BorderPane root = new BorderPane();
-        this.rootNode = root;
-        root.setCenter(scrollable(employeView));
-        root.setLeft(buildSidebar(employeView, lieuView, affectationView));
+        BorderPane content = new BorderPane();
+        this.rootNode = content;
+        content.setCenter(scrollable(employeView));
+        content.setLeft(buildSidebar(employeView, lieuView, affectationView));
+
+        // StackPane racine pour permettre aux toasts de s'afficher par-dessus
+        StackPane root = new StackPane(content);
 
         activate("Employés");
 
@@ -130,6 +134,7 @@ public class MainApp extends Application {
         btnAffectations.setOnAction(e -> {
             switchScreen(btnAffectations, affectationView);
             activate("Affectations");
+            affectationView.refreshCombos();
             affectationView.refresh();
         });
 
@@ -152,8 +157,9 @@ public class MainApp extends Application {
 
     private void switchScreen(Button source, javafx.scene.Node view) {
         if (source.getScene() == null) return;
-        BorderPane root = (BorderPane) source.getScene().getRoot();
-        root.setCenter(scrollable(view));
+        StackPane root = (StackPane) source.getScene().getRoot();
+        BorderPane content = (BorderPane) root.getChildren().get(0);
+        content.setCenter(scrollable(view));
     }
 
     /* ================================================================

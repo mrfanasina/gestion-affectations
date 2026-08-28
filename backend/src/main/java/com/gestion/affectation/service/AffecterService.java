@@ -69,6 +69,16 @@ public class AffecterService {
         return toDTO(affecterRepository.save(affecter));
     }
 
+    public AffecterDTO update(String codeemp, String codelieu, java.time.LocalDate date, AffecterDTO dto) {
+        AffecterId oldId = new AffecterId(codeemp, codelieu, date);
+        if (!affecterRepository.existsById(oldId)) {
+            throw new ResourceNotFoundException(
+                    "Affectation introuvable pour employe=" + codeemp + ", lieu=" + codelieu + ", date=" + date);
+        }
+        affecterRepository.deleteById(oldId);
+        return create(dto);
+    }
+
     public void delete(String codeemp, String codelieu, java.time.LocalDate date) {
         AffecterId id = new AffecterId(codeemp, codelieu, date);
         if (!affecterRepository.existsById(id)) {

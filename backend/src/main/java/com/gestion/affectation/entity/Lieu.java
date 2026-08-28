@@ -8,6 +8,11 @@ import jakarta.validation.constraints.Size;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Entite representant un lieu / site de l'entreprise.
+ * Champs obligatoires : codelieu, designation.
+ * Champ optionnel : province.
+ */
 @Entity
 @Table(name = "lieu")
 public class Lieu {

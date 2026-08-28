@@ -8,6 +8,11 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller REST pour la gestion des employes.
+ * Endpoints : /api/employes
+ * Supporte la recherche par code ou nom via le parametre de requete q.
+ */
 @RestController
 @RequestMapping("/api/employes")
 @CrossOrigin(origins = "*")

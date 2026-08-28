@@ -8,6 +8,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller REST pour la gestion des lieux.
+ * Endpoints : /api/lieux
+ */
 @RestController
 @RequestMapping("/api/lieux")
 @CrossOrigin(origins = "*")

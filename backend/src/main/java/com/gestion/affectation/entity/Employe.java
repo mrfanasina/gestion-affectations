@@ -8,6 +8,11 @@ import jakarta.validation.constraints.Size;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Entite representant un employe.
+ * Champs obligatoires : codeemp, nom.
+ * Champs optionnels : prenom, poste.
+ */
 @Entity
 @Table(name = "employe")
 public class Employe {

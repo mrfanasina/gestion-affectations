@@ -50,9 +50,18 @@ public class LieuView extends BorderPane {
         grid.setHgap(12);
         grid.setVgap(8);
 
-        grid.add(ViewHelper.fieldBlock("Code", txtCode), 0, 0);
-        grid.add(ViewHelper.fieldBlock("Désignation", txtDesignation), 1, 0);
-        grid.add(ViewHelper.fieldBlock("Province", txtProvince), 0, 1);
+        txtCode.setPromptText("Ex: L001");
+        txtDesignation.setPromptText("Nom du site");
+        txtProvince.setPromptText("Ex: Antananarivo");
+
+        Label instruction = new Label("Remplissez le formulaire, puis cliquez sur Ajouter. Code et Designation sont obligatoires.");
+        instruction.getStyleClass().add("form-instruction");
+        GridPane.setColumnSpan(instruction, 2);
+        grid.add(instruction, 0, 0, 2, 1);
+
+        grid.add(ViewHelper.fieldBlock("Code", txtCode), 0, 1);
+        grid.add(ViewHelper.fieldBlock("Désignation", txtDesignation), 1, 1);
+        grid.add(ViewHelper.fieldBlock("Province", txtProvince), 0, 2);
 
         btnAjouter = ViewHelper.primaryButton("Ajouter", Icons.add());
         btnModifier = ViewHelper.secondaryButton("Modifier", Icons.edit());
@@ -61,6 +70,15 @@ public class LieuView extends BorderPane {
 
         btnModifier.setDisable(true);
         btnSupprimer.setDisable(true);
+        btnEffacer.setDisable(true);
+
+        // Activer/désactiver Effacer + clear erreurs selon l'état du formulaire
+        for (TextField tf : List.of(txtCode, txtDesignation, txtProvince)) {
+            tf.textProperty().addListener((obs, o, n) -> {
+                updateEffacerState();
+                clearFieldError(tf);
+            });
+        }
 
         btnAjouter.setOnAction(e -> ajouter());
         btnModifier.setOnAction(e -> modifier());
@@ -72,7 +90,7 @@ public class LieuView extends BorderPane {
         HBox rightActions = ViewHelper.buttonGroup(btnModifier, btnSupprimer, btnAjouter);
         HBox buttons = ViewHelper.buttonBar(leftActions, rightActions);
         GridPane.setColumnSpan(buttons, 2);
-        grid.add(buttons, 0, 2);
+        grid.add(buttons, 0, 3);
 
         for (TextField tf : List.of(txtCode, txtDesignation, txtProvince)) {
             tf.setPrefWidth(260);
@@ -97,6 +115,7 @@ public class LieuView extends BorderPane {
             btnModifier.setDisable(!hasSelection);
             btnSupprimer.setDisable(!hasSelection);
             btnAjouter.setDisable(hasSelection);
+            clearErrors();
             if (hasSelection) {
                 txtCode.setText(sel.getCodelieu());
                 txtDesignation.setText(sel.getDesignation());
@@ -107,6 +126,11 @@ public class LieuView extends BorderPane {
     }
 
     private void ajouter() {
+        boolean valid = true;
+        if (txtCode.getText().trim().isEmpty()) { setFieldError(txtCode); valid = false; } else { clearFieldError(txtCode); }
+        if (txtDesignation.getText().trim().isEmpty()) { setFieldError(txtDesignation); valid = false; } else { clearFieldError(txtDesignation); }
+        if (!valid) return;
+
         runAsync(() -> {
             Map<String, Object> body = Map.of(
                     "codelieu", txtCode.getText().trim(),
@@ -149,6 +173,7 @@ public class LieuView extends BorderPane {
         runAsync(() -> api.delete("/lieux/" + ApiClient.encode(code)), () -> {
             viderFormulaire();
             refresh();
+            ViewHelper.info("Lieu supprime avec succes.");
         });
     }
 
@@ -161,6 +186,29 @@ public class LieuView extends BorderPane {
         }));
     }
 
+    private void updateEffacerState() {
+        boolean empty = txtCode.getText().isEmpty()
+                && txtDesignation.getText().isEmpty()
+                && txtProvince.getText().isEmpty();
+        btnEffacer.setDisable(empty);
+    }
+
+    // ── Gestion des erreurs visuelles ──
+
+    private void setFieldError(javafx.scene.control.Control field) {
+        if (!field.getStyleClass().contains("input-error"))
+            field.getStyleClass().add("input-error");
+    }
+
+    private void clearFieldError(javafx.scene.control.Control field) {
+        field.getStyleClass().remove("input-error");
+    }
+
+    private void clearErrors() {
+        clearFieldError(txtCode);
+        clearFieldError(txtDesignation);
+    }
+
     private void viderFormulaire() {
         txtCode.clear();
         txtDesignation.clear();
@@ -169,6 +217,8 @@ public class LieuView extends BorderPane {
         btnModifier.setDisable(true);
         btnSupprimer.setDisable(true);
         btnAjouter.setDisable(false);
+        btnEffacer.setDisable(true);
+        clearErrors();
     }
 
     private String str(Object o) {

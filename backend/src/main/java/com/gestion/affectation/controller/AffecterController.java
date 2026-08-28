@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Controller REST pour la gestion des affectations.
+ * Endpoints : /api/affectations
+ * La cle primaire est composite : (codeemp, codelieu, date_affectation).
+ */
 @RestController
 @RequestMapping("/api/affectations")
 @CrossOrigin(origins = "*")
@@ -41,6 +46,14 @@ public class AffecterController {
                                 @PathVariable String codelieu,
                                 @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return affecterService.findById(codeemp, codelieu, date);
+    }
+
+    @PutMapping("/{codeemp}/{codelieu}/{date}")
+    public AffecterDTO update(@PathVariable String codeemp,
+                               @PathVariable String codelieu,
+                               @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+                               @Valid @RequestBody AffecterDTO dto) {
+        return affecterService.update(codeemp, codelieu, date, dto);
     }
 
     @PostMapping

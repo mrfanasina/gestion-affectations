@@ -31,8 +31,14 @@ public class AffectationView extends BorderPane {
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_LOCAL_DATE;
 
     private Button btnAffecter;
+    private Button btnModifier;
     private Button btnSupprimer;
     private Button btnEffacer;
+
+    // Clé originale de la ligne sélectionnée (pour le modify)
+    private String origCodeemp;
+    private String origCodelieu;
+    private LocalDate origDate;
 
     public AffectationView(ApiClient api) {
         this.api = api;
@@ -61,18 +67,32 @@ public class AffectationView extends BorderPane {
         datePicker.setPrefWidth(180);
         datePicker.setPromptText("aaaa-mm-jj");
 
-        grid.add(ViewHelper.fieldBlock("Employé", cbEmploye), 0, 0);
-        grid.add(ViewHelper.fieldBlock("Lieu", cbLieu), 1, 0);
-        grid.add(ViewHelper.fieldBlock("Date", datePicker), 2, 0);
+        Label instruction = new Label("Selectionnez un employe, un lieu et une date, puis cliquez sur Affecter. Tous les champs sont obligatoires.");
+        instruction.getStyleClass().add("form-instruction");
+        GridPane.setColumnSpan(instruction, 3);
+        grid.add(instruction, 0, 0, 3, 1);
+
+        grid.add(ViewHelper.fieldBlock("Employe", cbEmploye), 0, 1);
+        grid.add(ViewHelper.fieldBlock("Lieu", cbLieu), 1, 1);
+        grid.add(ViewHelper.fieldBlock("Date", datePicker), 2, 1);
 
         btnAffecter = ViewHelper.primaryButton("Affecter", Icons.link());
+        btnModifier = ViewHelper.secondaryButton("Modifier", Icons.edit());
         btnSupprimer = ViewHelper.dangerButton("Supprimer", Icons.delete());
         btnEffacer = ViewHelper.secondaryButton("Effacer", Icons.clear());
         Button btnActualiser = ViewHelper.secondaryButton("Actualiser", Icons.refresh());
 
+        btnModifier.setDisable(true);
         btnSupprimer.setDisable(true);
+        btnEffacer.setDisable(true);
+
+        // Activer/désactiver Effacer selon l'état du formulaire
+        cbEmploye.valueProperty().addListener((obs, o, n) -> updateEffacerState());
+        cbLieu.valueProperty().addListener((obs, o, n) -> updateEffacerState());
+        datePicker.valueProperty().addListener((obs, o, n) -> updateEffacerState());
 
         btnAffecter.setOnAction(e -> ajouter());
+        btnModifier.setOnAction(e -> modifier());
         btnSupprimer.setOnAction(e -> supprimer());
         btnEffacer.setOnAction(e -> viderFormulaire());
         btnActualiser.setOnAction(e -> {
@@ -82,10 +102,10 @@ public class AffectationView extends BorderPane {
 
         // Ordre ergonomique : [Effacer] [Actualiser] ---- spacer ---- [Supprimer] [Affecter]
         HBox leftActions = ViewHelper.buttonGroup(btnEffacer, btnActualiser);
-        HBox rightActions = ViewHelper.buttonGroup(btnSupprimer, btnAffecter);
+        HBox rightActions = ViewHelper.buttonGroup(btnModifier, btnSupprimer, btnAffecter);
         HBox buttons = ViewHelper.buttonBar(leftActions, rightActions);
         GridPane.setColumnSpan(buttons, 3);
-        grid.add(buttons, 0, 1);
+        grid.add(buttons, 0, 2);
 
         return grid;
     }
@@ -108,15 +128,29 @@ public class AffectationView extends BorderPane {
 
         table.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
             boolean hasSelection = sel != null;
+            btnModifier.setDisable(!hasSelection);
             btnSupprimer.setDisable(!hasSelection);
             btnAffecter.setDisable(hasSelection);
+            clearErrors();
             if (hasSelection) {
+                // Enregistrer la clé originale pour le modify/supprimer
+                origCodeemp = sel.getCodeemp();
+                origCodelieu = sel.getCodelieu();
+                try {
+                    origDate = LocalDate.parse(sel.getDate(), ISO);
+                } catch (Exception e) {
+                    origDate = null;
+                }
                 selectEmploye(sel.getCodeemp());
                 selectLieu(sel.getCodelieu());
                 try {
                     datePicker.setValue(LocalDate.parse(sel.getDate(), ISO));
                 } catch (Exception ignored) {
                 }
+            } else {
+                origCodeemp = null;
+                origCodelieu = null;
+                origDate = null;
             }
         });
         return table;
@@ -138,6 +172,11 @@ public class AffectationView extends BorderPane {
                 return;
             }
         }
+    }
+
+    /** Appelé depuis MainApp lorsqu'on navigue vers l'onglet Affectations. */
+    public void refreshCombos() {
+        chargerCombos();
     }
 
     private void chargerCombos() {
@@ -163,10 +202,14 @@ public class AffectationView extends BorderPane {
         Employe emp = cbEmploye.getValue();
         Lieu lieu = cbLieu.getValue();
         LocalDate date = datePicker.getValue();
-        if (emp == null || lieu == null || date == null) {
-            ViewHelper.info("Sélectionnez un employé, un lieu et une date.");
-            return;
-        }
+
+        // Validation visuelle
+        boolean valid = true;
+        if (emp == null) { setFieldError(cbEmploye); valid = false; } else { clearFieldError(cbEmploye); }
+        if (lieu == null) { setFieldError(cbLieu); valid = false; } else { clearFieldError(cbLieu); }
+        if (date == null) { setFieldError(datePicker); valid = false; } else { clearFieldError(datePicker); }
+        if (!valid) return;
+
         runAsync(() -> {
             Map<String, Object> body = Map.of(
                     "codeemp", emp.getCodeemp(),
@@ -180,19 +223,43 @@ public class AffectationView extends BorderPane {
         });
     }
 
-    private void supprimer() {
+    private void modifier() {
+        if (origCodeemp == null || origCodelieu == null || origDate == null) return;
+
         Employe emp = cbEmploye.getValue();
         Lieu lieu = cbLieu.getValue();
         LocalDate date = datePicker.getValue();
-        if (emp == null || lieu == null || date == null) {
-            ViewHelper.info("Sélectionnez la ligne à supprimer (employé, lieu, date).");
-            return;
-        }
-        if (!ViewHelper.confirm("Confirmer la suppression de cette affectation ?")) return;
-        runAsync(() -> api.delete("/affectations/" + ApiClient.encode(emp.getCodeemp()) + "/"
-                + ApiClient.encode(lieu.getCodelieu()) + "/" + date.format(ISO)), () -> {
+
+        // Validation visuelle
+        boolean valid = true;
+        if (emp == null) { setFieldError(cbEmploye); valid = false; } else { clearFieldError(cbEmploye); }
+        if (lieu == null) { setFieldError(cbLieu); valid = false; } else { clearFieldError(cbLieu); }
+        if (date == null) { setFieldError(datePicker); valid = false; } else { clearFieldError(datePicker); }
+        if (!valid) return;
+
+        String path = "/affectations/" + ApiClient.encode(origCodeemp) + "/"
+                + ApiClient.encode(origCodelieu) + "/" + origDate.format(ISO);
+        runAsync(() -> {
+            Map<String, Object> body = Map.of(
+                    "codeemp", emp.getCodeemp(),
+                    "codelieu", lieu.getCodelieu(),
+                    "date", date.format(ISO));
+            api.put(path, body);
+        }, () -> {
             viderFormulaire();
             refresh();
+            ViewHelper.info("Affectation modifiée avec succès.");
+        });
+    }
+
+    private void supprimer() {
+        if (origCodeemp == null || origCodelieu == null || origDate == null) return;
+        if (!ViewHelper.confirm("Confirmer la suppression de cette affectation ?")) return;
+        runAsync(() -> api.delete("/affectations/" + ApiClient.encode(origCodeemp) + "/"
+                + ApiClient.encode(origCodelieu) + "/" + origDate.format(ISO)), () -> {
+            viderFormulaire();
+            refresh();
+            ViewHelper.info("Affectation supprimee avec succes.");
         });
     }
 
@@ -218,13 +285,43 @@ public class AffectationView extends BorderPane {
         });
     }
 
+    private void updateEffacerState() {
+        boolean empty = cbEmploye.getValue() == null
+                && cbLieu.getValue() == null
+                && datePicker.getValue() == null;
+        btnEffacer.setDisable(empty);
+    }
+
+    // ── Gestion des erreurs visuelles ──
+
+    private void setFieldError(javafx.scene.control.Control field) {
+        if (!field.getStyleClass().contains("input-error"))
+            field.getStyleClass().add("input-error");
+    }
+
+    private void clearFieldError(javafx.scene.control.Control field) {
+        field.getStyleClass().remove("input-error");
+    }
+
+    private void clearErrors() {
+        clearFieldError(cbEmploye);
+        clearFieldError(cbLieu);
+        clearFieldError(datePicker);
+    }
+
     private void viderFormulaire() {
         cbEmploye.setValue(null);
         cbLieu.setValue(null);
         datePicker.setValue(null);
         table.getSelectionModel().clearSelection();
+        btnModifier.setDisable(true);
         btnSupprimer.setDisable(true);
         btnAffecter.setDisable(false);
+        btnEffacer.setDisable(true);
+        clearErrors();
+        origCodeemp = null;
+        origCodelieu = null;
+        origDate = null;
     }
 
     private String str(Object o) {
