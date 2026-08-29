@@ -101,7 +101,7 @@ final class ViewHelper {
         btnClose.setGraphic(closeIcon);
         btnClose.getStyleClass().add("toast-close");
 
-        HBox row = new HBox(12, lbl, btnClose);
+        HBox row = new HBox(12, lbl);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().addAll("toast", cssClass);
         row.setMaxWidth(340);

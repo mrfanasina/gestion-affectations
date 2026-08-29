@@ -422,7 +422,7 @@
 
 /* Toast */
 .dark-mode .toast { -fx-background-color: #1E293B; }
-.dark-mode .toast-success { -fx-background-color: #064E3B; }
+.dark-mode .toast-success { -fx-background-color: #69dd90; }
 .dark-mode .toast-error { -fx-background-color: #7F1D1D; }
 
 /* Scrollbar */

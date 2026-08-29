@@ -12,40 +12,40 @@ WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 
  :: Spring Boot ::                (v3.3.4)
 
-2026-08-29T12:13:03.127+03:00  INFO 45077 --- [  restartedMain] c.g.a.GestionAffectationApplication      : Starting GestionAffectationApplication using Java 24 with PID 45077 (/home/fa/development/gestion-affectations/backend/target/classes started by fa in /home/fa/development/gestion-affectations/backend)
-2026-08-29T12:13:03.130+03:00  INFO 45077 --- [  restartedMain] c.g.a.GestionAffectationApplication      : No active profile set, falling back to 1 default profile: "default"
-2026-08-29T12:13:03.193+03:00  INFO 45077 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-08-29T12:13:03.194+03:00  INFO 45077 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-08-29T12:13:03.967+03:00  INFO 45077 --- [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-08-29T12:13:04.024+03:00  INFO 45077 --- [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 48 ms. Found 3 JPA repository interfaces.
+2026-08-29T12:23:59.618+03:00  INFO 53462 --- [  restartedMain] c.g.a.GestionAffectationApplication      : Starting GestionAffectationApplication using Java 24 with PID 53462 (/home/fa/development/gestion-affectations/backend/target/classes started by fa in /home/fa/development/gestion-affectations/backend)
+2026-08-29T12:23:59.621+03:00  INFO 53462 --- [  restartedMain] c.g.a.GestionAffectationApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-08-29T12:23:59.687+03:00  INFO 53462 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-08-29T12:23:59.687+03:00  INFO 53462 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-08-29T12:24:00.465+03:00  INFO 53462 --- [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-08-29T12:24:00.521+03:00  INFO 53462 --- [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 3 JPA repository interfaces.
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/home/fa/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.30/tomcat-embed-core-10.1.30.jar)
 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
-2026-08-29T12:13:04.635+03:00  INFO 45077 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
-2026-08-29T12:13:04.654+03:00  INFO 45077 --- [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-08-29T12:13:04.654+03:00  INFO 45077 --- [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
-2026-08-29T12:13:04.697+03:00  INFO 45077 --- [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-08-29T12:13:04.698+03:00  INFO 45077 --- [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1504 ms
-2026-08-29T12:13:04.842+03:00  INFO 45077 --- [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-08-29T12:13:04.884+03:00  INFO 45077 --- [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
-2026-08-29T12:13:04.910+03:00  INFO 45077 --- [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-08-29T12:13:05.179+03:00  INFO 45077 --- [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-08-29T12:13:05.212+03:00  INFO 45077 --- [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-08-29T12:13:05.373+03:00  INFO 45077 --- [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12639c7b
-2026-08-29T12:13:05.375+03:00  INFO 45077 --- [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-08-29T12:13:05.413+03:00  WARN 45077 --- [  restartedMain] o.h.e.j.e.i.JdbcEnvironmentInitiator     : HHH000339: Could not obtain connection metadata: java.sql.SQLSyntaxErrorException: Unknown column 'RESERVED' in 'WHERE'
-2026-08-29T12:13:05.425+03:00  WARN 45077 --- [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-08-29T12:13:06.321+03:00  INFO 45077 --- [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-08-29T12:13:06.426+03:00  INFO 45077 --- [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-08-29T12:13:06.847+03:00  WARN 45077 --- [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-08-29T12:13:07.221+03:00  INFO 45077 --- [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
-2026-08-29T12:13:07.249+03:00  INFO 45077 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
-2026-08-29T12:13:07.258+03:00  INFO 45077 --- [  restartedMain] c.g.a.GestionAffectationApplication      : Started GestionAffectationApplication in 4.536 seconds (process running for 4.957)
-2026-08-29T12:13:08.723+03:00  INFO 45077 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-08-29T12:13:08.723+03:00  INFO 45077 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-08-29T12:13:08.724+03:00  INFO 45077 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-08-29T12:24:01.083+03:00  INFO 53462 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-08-29T12:24:01.102+03:00  INFO 53462 --- [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-29T12:24:01.102+03:00  INFO 53462 --- [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-08-29T12:24:01.137+03:00  INFO 53462 --- [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-08-29T12:24:01.138+03:00  INFO 53462 --- [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1451 ms
+2026-08-29T12:24:01.302+03:00  INFO 53462 --- [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-08-29T12:24:01.346+03:00  INFO 53462 --- [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-08-29T12:24:01.372+03:00  INFO 53462 --- [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-08-29T12:24:01.633+03:00  INFO 53462 --- [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-08-29T12:24:01.673+03:00  INFO 53462 --- [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-08-29T12:24:01.832+03:00  INFO 53462 --- [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@594cbdfd
+2026-08-29T12:24:01.833+03:00  INFO 53462 --- [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-08-29T12:24:01.871+03:00  WARN 53462 --- [  restartedMain] o.h.e.j.e.i.JdbcEnvironmentInitiator     : HHH000339: Could not obtain connection metadata: java.sql.SQLSyntaxErrorException: Unknown column 'RESERVED' in 'WHERE'
+2026-08-29T12:24:01.883+03:00  WARN 53462 --- [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-08-29T12:24:02.790+03:00  INFO 53462 --- [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-08-29T12:24:02.890+03:00  INFO 53462 --- [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-08-29T12:24:03.320+03:00  WARN 53462 --- [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-08-29T12:24:03.683+03:00  INFO 53462 --- [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-08-29T12:24:03.710+03:00  INFO 53462 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-08-29T12:24:03.719+03:00  INFO 53462 --- [  restartedMain] c.g.a.GestionAffectationApplication      : Started GestionAffectationApplication in 4.517 seconds (process running for 4.967)
+2026-08-29T12:24:05.166+03:00  INFO 53462 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-29T12:24:05.167+03:00  INFO 53462 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-29T12:24:05.168+03:00  INFO 53462 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
 Hibernate: 
     select
         e1_0.codeemp,
@@ -86,18 +86,6 @@ Hibernate:
         affecter a1_0
 Hibernate: 
     select
-        e1_0.codeemp,
-        e1_0.nom,
-        e1_0.poste,
-        e1_0.prenom 
-    from
-        employe e1_0 
-    order by
-        e1_0.codeemp desc 
-    limit
-        ?
-Hibernate: 
-    select
         l1_0.codelieu,
         l1_0.designation,
         l1_0.province 
@@ -115,15 +103,20 @@ Hibernate:
         e1_0.prenom 
     from
         employe e1_0 
-    where
-        e1_0.codeemp=?
+    order by
+        e1_0.codeemp desc 
+    limit
+        ?
 Hibernate: 
     select
-        l1_0.codelieu,
-        l1_0.designation,
-        l1_0.province 
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
     from
-        lieu l1_0
+        employe e1_0 
+    where
+        e1_0.codeemp=?
 Hibernate: 
     select
         l1_0.codelieu,
@@ -168,6 +161,96 @@ Hibernate:
         l1_0.province 
     from
         lieu l1_0
-2026-08-29T12:13:30.043+03:00  INFO 45077 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-08-29T12:13:30.049+03:00  INFO 45077 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-08-29T12:13:30.062+03:00  INFO 45077 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        a1_0.codeemp,
+        a1_0.codelieu,
+        a1_0.date_affectation 
+    from
+        affecter a1_0 
+    where
+        a1_0.codeemp=?
+Hibernate: 
+    delete 
+    from
+        employe 
+    where
+        codeemp=?
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    order by
+        e1_0.codeemp desc 
+    limit
+        ?
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    where
+        e1_0.codeemp=?
+Hibernate: 
+    select
+        a1_0.codeemp,
+        a1_0.codelieu,
+        a1_0.date_affectation 
+    from
+        affecter a1_0 
+    where
+        a1_0.codeemp=?
+Hibernate: 
+    delete 
+    from
+        employe 
+    where
+        codeemp=?
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0
+Hibernate: 
+    select
+        e1_0.codeemp,
+        e1_0.nom,
+        e1_0.poste,
+        e1_0.prenom 
+    from
+        employe e1_0 
+    order by
+        e1_0.codeemp desc 
+    limit
+        ?
+2026-08-29T12:25:45.879+03:00  INFO 53462 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-08-29T12:25:45.890+03:00  INFO 53462 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-08-29T12:25:45.903+03:00  INFO 53462 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
