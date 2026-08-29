@@ -29,8 +29,27 @@ public class EmployeService {
                 .orElseThrow(() -> new ResourceNotFoundException("Employe introuvable avec le code : " + codeemp));
     }
 
+    @Transactional(readOnly = true)
+    public String nextCode() {
+        return employeRepository.findTopByOrderByCodeempDesc()
+                .map(Employe::getCodeemp)
+                .map(this::incrementCode)
+                .orElse("E001");
+    }
+
+    private String incrementCode(String lastCode) {
+        try {
+            int num = Integer.parseInt(lastCode.substring(1));
+            return "E" + String.format("%03d", num + 1);
+        } catch (Exception e) {
+            return "E001";
+        }
+    }
+
     public Employe create(Employe employe) {
-        if (employeRepository.existsById(employe.getCodeemp())) {
+        if (employe.getCodeemp() == null || employe.getCodeemp().isBlank()) {
+            employe.setCodeemp(nextCode());
+        } else if (employeRepository.existsById(employe.getCodeemp())) {
             throw new IllegalArgumentException("Un employe avec le code " + employe.getCodeemp() + " existe deja");
         }
         return employeRepository.save(employe);

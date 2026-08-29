@@ -14,7 +14,6 @@ public class Employe {
 
     @Id
     @Column(name = "codeemp", length = 10)
-    @NotBlank(message = "Le code employe est obligatoire")
     @Size(max = 10)
     private String codeemp;
 

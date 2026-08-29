@@ -43,12 +43,17 @@ public class LieuView extends BorderPane {
         setCenter(content);
 
         refresh();
+        prechargerNextCode();
     }
 
     private GridPane buildForm() {
         GridPane grid = new GridPane();
         grid.setHgap(12);
         grid.setVgap(8);
+
+        txtCode.setEditable(false);
+        txtCode.setDisable(false);
+        txtCode.setStyle("-fx-opacity: 0.85; -fx-background-color: #f0f0f0;");
 
         grid.add(ViewHelper.fieldBlock("Code", txtCode), 0, 0);
         grid.add(ViewHelper.fieldBlock("Désignation", txtDesignation), 1, 0);
@@ -67,7 +72,6 @@ public class LieuView extends BorderPane {
         btnSupprimer.setOnAction(e -> supprimer());
         btnEffacer.setOnAction(e -> viderFormulaire());
 
-        // Ordre ergonomique : [Effacer] ---- spacer ---- [Modifier] [Supprimer] [Ajouter]
         HBox leftActions = ViewHelper.buttonGroup(btnEffacer);
         HBox rightActions = ViewHelper.buttonGroup(btnModifier, btnSupprimer, btnAjouter);
         HBox buttons = ViewHelper.buttonBar(leftActions, rightActions);
@@ -106,6 +110,15 @@ public class LieuView extends BorderPane {
         return table;
     }
 
+    private void prechargerNextCode() {
+        runAsync(() -> api.getObject("/lieux/next-code"), (Map<String, Object> resp) -> {
+            String next = str(resp.get("code"));
+            if (next != null && !next.isBlank()) {
+                txtCode.setText(next);
+            }
+        });
+    }
+
     private void ajouter() {
         runAsync(() -> {
             Map<String, Object> body = Map.of(
@@ -123,7 +136,7 @@ public class LieuView extends BorderPane {
     private void modifier() {
         String code = txtCode.getText().trim();
         if (code.isEmpty()) {
-            ViewHelper.info("Sélectionnez ou saisissez un code lieu.");
+            ViewHelper.info("Sélectionnez un lieu dans le tableau.");
             return;
         }
         runAsync(() -> {
@@ -142,7 +155,7 @@ public class LieuView extends BorderPane {
     private void supprimer() {
         String code = txtCode.getText().trim();
         if (code.isEmpty()) {
-            ViewHelper.info("Sélectionnez ou saisissez un code lieu.");
+            ViewHelper.info("Sélectionnez un lieu dans le tableau.");
             return;
         }
         if (!ViewHelper.confirm("Confirmer la suppression du lieu " + code + " ?")) return;
@@ -162,13 +175,13 @@ public class LieuView extends BorderPane {
     }
 
     private void viderFormulaire() {
-        txtCode.clear();
         txtDesignation.clear();
         txtProvince.clear();
         table.getSelectionModel().clearSelection();
         btnModifier.setDisable(true);
         btnSupprimer.setDisable(true);
         btnAjouter.setDisable(false);
+        prechargerNextCode();
     }
 
     private String str(Object o) {
