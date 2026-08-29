@@ -29,8 +29,27 @@ public class LieuService {
                 .orElseThrow(() -> new ResourceNotFoundException("Lieu introuvable avec le code : " + codelieu));
     }
 
+    @Transactional(readOnly = true)
+    public String nextCode() {
+        return lieuRepository.findTopByOrderByCodelieuDesc()
+                .map(Lieu::getCodelieu)
+                .map(this::incrementCode)
+                .orElse("L001");
+    }
+
+    private String incrementCode(String lastCode) {
+        try {
+            int num = Integer.parseInt(lastCode.substring(1));
+            return "L" + String.format("%03d", num + 1);
+        } catch (Exception e) {
+            return "L001";
+        }
+    }
+
     public Lieu create(Lieu lieu) {
-        if (lieuRepository.existsById(lieu.getCodelieu())) {
+        if (lieu.getCodelieu() == null || lieu.getCodelieu().isBlank()) {
+            lieu.setCodelieu(nextCode());
+        } else if (lieuRepository.existsById(lieu.getCodelieu())) {
             throw new IllegalArgumentException("Un lieu avec le code " + lieu.getCodelieu() + " existe deja");
         }
         return lieuRepository.save(lieu);

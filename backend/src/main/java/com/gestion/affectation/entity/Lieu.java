@@ -19,7 +19,6 @@ public class Lieu {
 
     @Id
     @Column(name = "codelieu", length = 10)
-    @NotBlank(message = "Le code lieu est obligatoire")
     @Size(max = 10)
     private String codelieu;
 

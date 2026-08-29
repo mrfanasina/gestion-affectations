@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Controller REST pour la gestion des lieux.
@@ -21,6 +22,11 @@ public class LieuController {
 
     public LieuController(LieuService lieuService) {
         this.lieuService = lieuService;
+    }
+
+    @GetMapping("/next-code")
+    public Map<String, String> nextCode() {
+        return Map.of("code", lieuService.nextCode());
     }
 
     @GetMapping

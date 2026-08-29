@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface EmployeRepository extends JpaRepository<Employe, String> {
@@ -17,4 +18,7 @@ public interface EmployeRepository extends JpaRepository<Employe, String> {
 
     // Recherche combinee nom OU prenom
     List<Employe> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(String nom, String prenom);
+
+    // Recupere le dernier employe trie par codeemp descendant (pour auto-increment)
+    Optional<Employe> findTopByOrderByCodeempDesc();
 }

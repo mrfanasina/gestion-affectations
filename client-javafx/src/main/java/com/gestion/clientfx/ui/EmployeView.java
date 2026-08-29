@@ -45,6 +45,7 @@ public class EmployeView extends BorderPane {
         setCenter(content);
 
         refresh();
+        prechargerNextCode();
     }
 
     private HBox buildSearchBar() {
@@ -66,6 +67,10 @@ public class EmployeView extends BorderPane {
         GridPane grid = new GridPane();
         grid.setHgap(12);
         grid.setVgap(8);
+
+        txtCode.setEditable(false);
+        txtCode.setDisable(false);
+        txtCode.setStyle("-fx-opacity: 0.85; -fx-background-color: #f0f0f0;");
 
         txtCode.setPromptText("Ex: E001");
         txtNom.setPromptText("Nom de famille");
@@ -104,7 +109,6 @@ public class EmployeView extends BorderPane {
         btnSupprimer.setOnAction(e -> supprimer());
         btnEffacer.setOnAction(e -> viderFormulaire());
 
-        // Ordre ergonomique : [Effacer] ---- spacer ---- [Modifier] [Supprimer] [Ajouter]
         HBox leftActions = ViewHelper.buttonGroup(btnEffacer);
         HBox rightActions = ViewHelper.buttonGroup(btnModifier, btnSupprimer, btnAjouter);
         HBox buttons = ViewHelper.buttonBar(leftActions, rightActions);
@@ -148,6 +152,15 @@ public class EmployeView extends BorderPane {
         return table;
     }
 
+    private void prechargerNextCode() {
+        runAsync(() -> api.getObject("/employes/next-code"), (Map<String, Object> resp) -> {
+            String next = str(resp.get("code"));
+            if (next != null && !next.isBlank()) {
+                txtCode.setText(next);
+            }
+        });
+    }
+
     private void ajouter() {
         boolean valid = true;
         if (txtCode.getText().trim().isEmpty()) { setFieldError(txtCode); valid = false; } else { clearFieldError(txtCode); }
@@ -171,7 +184,7 @@ public class EmployeView extends BorderPane {
     private void modifier() {
         String code = txtCode.getText().trim();
         if (code.isEmpty()) {
-            ViewHelper.info("Sélectionnez ou saisissez un code employé.");
+            ViewHelper.info("Sélectionnez un employé dans le tableau.");
             return;
         }
         runAsync(() -> {
@@ -191,7 +204,7 @@ public class EmployeView extends BorderPane {
     private void supprimer() {
         String code = txtCode.getText().trim();
         if (code.isEmpty()) {
-            ViewHelper.info("Sélectionnez ou saisissez un code employé.");
+            ViewHelper.info("Sélectionnez un employé dans le tableau.");
             return;
         }
         if (!ViewHelper.confirm("Confirmer la suppression de l'employé " + code + " ?")) return;
@@ -245,7 +258,6 @@ public class EmployeView extends BorderPane {
     }
 
     private void viderFormulaire() {
-        txtCode.clear();
         txtNom.clear();
         txtPrenom.clear();
         txtPoste.clear();
@@ -255,13 +267,12 @@ public class EmployeView extends BorderPane {
         btnAjouter.setDisable(false);
         btnEffacer.setDisable(true);
         clearErrors();
+        prechargerNextCode();
     }
 
     private String str(Object o) {
         return o == null ? "" : o.toString();
     }
-
-    // ---------- Helpers d'appel asynchrone (evite de bloquer le thread JavaFX) ----------
 
     private void runAsync(ApiCall call, Runnable onSuccess) {
         CompletableFuture.runAsync(() -> {

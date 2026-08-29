@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Controller REST pour la gestion des employes.
@@ -22,6 +23,11 @@ public class EmployeController {
 
     public EmployeController(EmployeService employeService) {
         this.employeService = employeService;
+    }
+
+    @GetMapping("/next-code")
+    public Map<String, String> nextCode() {
+        return Map.of("code", employeService.nextCode());
     }
 
     // GET /api/employes            -> liste complete

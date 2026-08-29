@@ -22,7 +22,16 @@ public class LieuView extends BorderPane {
 
     private final TextField txtCode = new TextField();
     private final TextField txtDesignation = new TextField();
-    private final TextField txtProvince = new TextField();
+    private final ComboBox<String> cbProvince = new ComboBox<>();
+
+    {
+        cbProvince.getItems().addAll(
+            "Antananarivo", "Antsiranana", "Fianarantsoa",
+            "Mahajanga", "Toamasina", "Toliara"
+        );
+        cbProvince.setPromptText("Choisir une province");
+        cbProvince.setPrefWidth(260);
+    }
 
     private Button btnAjouter;
     private Button btnModifier;
@@ -43,6 +52,7 @@ public class LieuView extends BorderPane {
         setCenter(content);
 
         refresh();
+        prechargerNextCode();
     }
 
     private GridPane buildForm() {
@@ -50,9 +60,12 @@ public class LieuView extends BorderPane {
         grid.setHgap(12);
         grid.setVgap(8);
 
+        txtCode.setEditable(false);
+        txtCode.setDisable(false);
+        txtCode.setStyle("-fx-opacity: 0.85; -fx-background-color: #f0f0f0;");
+
         txtCode.setPromptText("Ex: L001");
         txtDesignation.setPromptText("Nom du site");
-        txtProvince.setPromptText("Ex: Antananarivo");
 
         Label instruction = new Label("Remplissez le formulaire, puis cliquez sur Ajouter. Code et Designation sont obligatoires.");
         instruction.getStyleClass().add("form-instruction");
@@ -61,7 +74,7 @@ public class LieuView extends BorderPane {
 
         grid.add(ViewHelper.fieldBlock("Code", txtCode), 0, 1);
         grid.add(ViewHelper.fieldBlock("Désignation", txtDesignation), 1, 1);
-        grid.add(ViewHelper.fieldBlock("Province", txtProvince), 0, 2);
+        grid.add(ViewHelper.fieldBlock("Province", cbProvince), 0, 2);
 
         btnAjouter = ViewHelper.primaryButton("Ajouter", Icons.add());
         btnModifier = ViewHelper.secondaryButton("Modifier", Icons.edit());
@@ -73,26 +86,26 @@ public class LieuView extends BorderPane {
         btnEffacer.setDisable(true);
 
         // Activer/désactiver Effacer + clear erreurs selon l'état du formulaire
-        for (TextField tf : List.of(txtCode, txtDesignation, txtProvince)) {
+        for (TextField tf : List.of(txtCode, txtDesignation)) {
             tf.textProperty().addListener((obs, o, n) -> {
                 updateEffacerState();
                 clearFieldError(tf);
             });
         }
+        cbProvince.setOnAction(e -> updateEffacerState());
 
         btnAjouter.setOnAction(e -> ajouter());
         btnModifier.setOnAction(e -> modifier());
         btnSupprimer.setOnAction(e -> supprimer());
         btnEffacer.setOnAction(e -> viderFormulaire());
 
-        // Ordre ergonomique : [Effacer] ---- spacer ---- [Modifier] [Supprimer] [Ajouter]
         HBox leftActions = ViewHelper.buttonGroup(btnEffacer);
         HBox rightActions = ViewHelper.buttonGroup(btnModifier, btnSupprimer, btnAjouter);
         HBox buttons = ViewHelper.buttonBar(leftActions, rightActions);
         GridPane.setColumnSpan(buttons, 2);
         grid.add(buttons, 0, 3);
 
-        for (TextField tf : List.of(txtCode, txtDesignation, txtProvince)) {
+        for (TextField tf : List.of(txtCode, txtDesignation)) {
             tf.setPrefWidth(260);
         }
         return grid;
@@ -119,10 +132,19 @@ public class LieuView extends BorderPane {
             if (hasSelection) {
                 txtCode.setText(sel.getCodelieu());
                 txtDesignation.setText(sel.getDesignation());
-                txtProvince.setText(sel.getProvince());
+                cbProvince.getSelectionModel().select(sel.getProvince());
             }
         });
         return table;
+    }
+
+    private void prechargerNextCode() {
+        runAsync(() -> api.getObject("/lieux/next-code"), (Map<String, Object> resp) -> {
+            String next = str(resp.get("code"));
+            if (next != null && !next.isBlank()) {
+                txtCode.setText(next);
+            }
+        });
     }
 
     private void ajouter() {
@@ -135,7 +157,7 @@ public class LieuView extends BorderPane {
             Map<String, Object> body = Map.of(
                     "codelieu", txtCode.getText().trim(),
                     "designation", txtDesignation.getText().trim(),
-                    "province", txtProvince.getText().trim());
+                    "province", cbProvince.getValue() != null ? cbProvince.getValue() : "");
             api.post("/lieux", body);
         }, () -> {
             viderFormulaire();
@@ -147,14 +169,14 @@ public class LieuView extends BorderPane {
     private void modifier() {
         String code = txtCode.getText().trim();
         if (code.isEmpty()) {
-            ViewHelper.info("Sélectionnez ou saisissez un code lieu.");
+            ViewHelper.info("Sélectionnez un lieu dans le tableau.");
             return;
         }
         runAsync(() -> {
             Map<String, Object> body = Map.of(
                     "codelieu", code,
                     "designation", txtDesignation.getText().trim(),
-                    "province", txtProvince.getText().trim());
+                    "province", cbProvince.getValue() != null ? cbProvince.getValue() : "");
             api.put("/lieux/" + ApiClient.encode(code), body);
         }, () -> {
             viderFormulaire();
@@ -166,7 +188,7 @@ public class LieuView extends BorderPane {
     private void supprimer() {
         String code = txtCode.getText().trim();
         if (code.isEmpty()) {
-            ViewHelper.info("Sélectionnez ou saisissez un code lieu.");
+            ViewHelper.info("Sélectionnez un lieu dans le tableau.");
             return;
         }
         if (!ViewHelper.confirm("Confirmer la suppression du lieu " + code + " ?")) return;
@@ -189,7 +211,7 @@ public class LieuView extends BorderPane {
     private void updateEffacerState() {
         boolean empty = txtCode.getText().isEmpty()
                 && txtDesignation.getText().isEmpty()
-                && txtProvince.getText().isEmpty();
+                && (cbProvince.getValue() == null || cbProvince.getValue().isEmpty());
         btnEffacer.setDisable(empty);
     }
 
@@ -210,15 +232,15 @@ public class LieuView extends BorderPane {
     }
 
     private void viderFormulaire() {
-        txtCode.clear();
         txtDesignation.clear();
-        txtProvince.clear();
+        cbProvince.getSelectionModel().clearSelection();
         table.getSelectionModel().clearSelection();
         btnModifier.setDisable(true);
         btnSupprimer.setDisable(true);
         btnAjouter.setDisable(false);
         btnEffacer.setDisable(true);
         clearErrors();
+        prechargerNextCode();
     }
 
     private String str(Object o) {
